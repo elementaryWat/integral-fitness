@@ -147,7 +147,7 @@ export function createApp({ store, baseCount = 0, adminToken = '', posthog = {} 
 
       if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Método no permitido' });
 
-      const PAGES = { '/': 'index.html', '/admin': 'admin.html', '/admin/': 'admin.html' };
+      const PAGES = { '/': 'index.html', '/admin': 'admin.html', '/admin/': 'admin.html', '/privacidad': 'privacidad.html' };
       const rel = PAGES[path] ?? decodeURIComponent(path).replace(/^\/+/, '');
       const file = normalize(join(PUBLIC_DIR, rel));
       if (!file.startsWith(PUBLIC_DIR)) return json(res, 404, { error: 'No encontrado' });
